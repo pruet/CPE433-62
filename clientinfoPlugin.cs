@@ -5,10 +5,10 @@ using System.Text.RegularExpressions;
 
 namespace DNWS
 {
-  class clientinfoPlugin : IPlugin
+  class ClientinfoPlugin : IPlugin
   {
     protected static Dictionary<String, int> clientinfoDictionary = null;
-    public clientinfoPlugin()
+    public ClientinfoPlugin()
     {
       if (clientinfoDictionary == null)
       {
