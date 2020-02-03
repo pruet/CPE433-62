@@ -33,10 +33,6 @@ namespace DNWS
       HTTPResponse response = null;
       StringBuilder sb = new StringBuilder();
       sb.Append("<html><body><h1></h1>");
-      // foreach (KeyValuePair<String, int> entry in clientinfoDictionary)
-      // {
-      //   sb.Append(entry.Key + ": " + entry.Value.ToString() + "<br />");
-      // }
       String[] ip = Regex.Split(request.getPropertyByKey("RemoteEndPoint"), ":");
       sb.Append("Client IP :").Append(ip[0]).Append("<br>");
       sb.Append("Client Port :").Append(ip[1]).Append("<br>");
