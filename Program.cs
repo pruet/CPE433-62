@@ -97,7 +97,8 @@ namespace DNWS
             plugins = new Dictionary<string, PluginInfo>();
             // load plugins
             var sections = Program.Configuration.GetSection("Plugins").GetChildren();
-            foreach(ConfigurationSection section in sections) {
+            foreach(ConfigurationSection section in sections) 
+            {
                 PluginInfo pi = new PluginInfo();
                 pi.path = section["Path"];
                 pi.type = section["Class"];
@@ -170,6 +171,7 @@ namespace DNWS
 
             request = new HTTPRequest(requestStr);
             request.addProperty("RemoteEndPoint", _client.RemoteEndPoint.ToString());
+            Console.WriteLine(_client.RemoteEndPoint.ToString());
 
             // We can handle only GET now
             if(request.Status != 200) {
@@ -296,7 +298,9 @@ namespace DNWS
                     // Get one, show some info
                     _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
                     HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
-                    hp.Process();
+                    Thread t = new Thread(()=> process(hp));
+                    t.Start();
+                    
                 }
                 catch (Exception ex)
                 {
@@ -304,5 +308,11 @@ namespace DNWS
                 }
             }
         }
+
+        public void process(HTTPProcessor hp) 
+        {
+            hp.Process();
+        }
+
     }
 }
