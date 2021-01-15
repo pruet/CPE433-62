@@ -167,6 +167,7 @@ namespace DNWS
                 bytesRead = ns.Read(bytes, 0, bytes.Length);
                 requestStr += Encoding.UTF8.GetString(bytes, 0, bytesRead);
             } while (ns.DataAvailable);
+            
 
             request = new HTTPRequest(requestStr);
             request.addProperty("RemoteEndPoint", _client.RemoteEndPoint.ToString());
@@ -210,6 +211,9 @@ namespace DNWS
                 }
             }
             // Generate response
+            //test
+            //Console.WriteLine(response.header);
+
             ns.Write(Encoding.UTF8.GetBytes(response.header), 0, response.header.Length);
             if(response.body != null) {
               ns.Write(response.body, 0, response.body.Length);
