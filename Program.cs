@@ -245,10 +245,14 @@ namespace DNWS
         protected int _port;
         protected Program _parent;
         protected Socket serverSocket;
-        protected Socket clientSocket;
+        protected static Socket clientSocket;
         private static DotNetWebServer _instance = null;
         protected int id;
 
+        public static Socket GetClientSocket()
+        {
+            return clientSocket;
+        }
         private DotNetWebServer(Program parent)
         {
             _parent = parent;
