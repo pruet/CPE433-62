@@ -154,6 +154,8 @@ namespace DNWS
         /// </summary>
         public void Process()
         {
+            Thread thisT = Thread.CurrentThread;
+            _parent.Log("Client Thread Id : "+thisT.ManagedThreadId+" accepted :" + _client.RemoteEndPoint.ToString());
             NetworkStream ns = new NetworkStream(_client);
             string requestStr = "";
             HTTPRequest request = null;
@@ -167,6 +169,7 @@ namespace DNWS
                 bytesRead = ns.Read(bytes, 0, bytes.Length);
                 requestStr += Encoding.UTF8.GetString(bytes, 0, bytesRead);
             } while (ns.DataAvailable);
+            
 
             request = new HTTPRequest(requestStr);
             request.addProperty("RemoteEndPoint", _client.RemoteEndPoint.ToString());
@@ -278,6 +281,35 @@ namespace DNWS
         /// <summary>
         /// Server starting point
         /// </summary>
+        // public void Start()
+        // {
+        //     _port = Convert.ToInt32(Program.Configuration["Port"]);
+        //     IPEndPoint localEndPoint = new IPEndPoint(IPAddress.Any, _port);
+        //     // Create listening socket, queue size is 5 now.
+        //     serverSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        //     serverSocket.Bind(localEndPoint);
+        //     serverSocket.Listen(5);
+        //     _parent.Log("Server started at port " + _port + ".");
+        //     while (true)
+        //     {
+        //         try
+        //         {
+        //             // Wait for client
+        //             clientSocket = serverSocket.Accept();
+        //             // Get one, show some info
+        //             _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
+        //             HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
+        //             hp.Process();
+        //         }
+        //         catch (Exception ex)
+        //         {
+        //             _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
+        //         }
+        //     }
+        // }
+
+
+        //test
         public void Start()
         {
             _port = Convert.ToInt32(Program.Configuration["Port"]);
@@ -287,22 +319,24 @@ namespace DNWS
             serverSocket.Bind(localEndPoint);
             serverSocket.Listen(5);
             _parent.Log("Server started at port " + _port + ".");
-            while (true)
+            try
             {
-                try
-                {
+                while(true){
                     // Wait for client
                     clientSocket = serverSocket.Accept();
                     // Get one, show some info
-                    _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
+                    //_parent.Log("Client "+" accepted:" + clientSocket.RemoteEndPoint.ToString());
                     HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
-                    hp.Process();
-                }
-                catch (Exception ex)
-                {
-                    _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
+                    Thread t = new Thread(new ThreadStart(hp.Process));
+                    t.Start();
+                    //hp.Process();
                 }
             }
+            catch (Exception ex)
+            {
+                _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
+            }
+            
         }
     }
 }

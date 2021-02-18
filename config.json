@@ -8,7 +8,14 @@
             "Preprocessing" : "true",
             "Postprocessing" : "false" ,
             "Singleton" : "false"
+        },{
+            "Path" : "clientinfo",
+            "Class" : "DNWS.ClientPlugin",
+            "Preprocessing" : "false",
+            "Postprocessing" : "false" ,
+            "Singleton" : "false"
         },
+        
         {
             "Path" : "ox",
             "Class" : "DNWS.OXPlugin",
