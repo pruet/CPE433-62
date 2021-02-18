@@ -36,6 +36,7 @@ namespace DNWS
       {
         sb.Append(entry.Key + ": " + entry.Value.ToString() + "<br />");
       }
+      sb.Append(request.Body);
       sb.Append("</body></html>");
       response = new HTTPResponse(200);
       response.body = Encoding.UTF8.GetBytes(sb.ToString());

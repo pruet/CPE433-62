@@ -154,6 +154,8 @@ namespace DNWS
         /// </summary>
         public void Process()
         {
+            _parent.Log("ThreadID: " + Thread.CurrentThread.ManagedThreadId + " :: Client accepted:" + _client.RemoteEndPoint.ToString());
+
             NetworkStream ns = new NetworkStream(_client);
             string requestStr = "";
             HTTPRequest request = null;
@@ -245,10 +247,14 @@ namespace DNWS
         protected int _port;
         protected Program _parent;
         protected Socket serverSocket;
-        protected Socket clientSocket;
+        protected static Socket clientSocket;
         private static DotNetWebServer _instance = null;
         protected int id;
 
+        public static Socket GetClientSocket()
+        {
+            return clientSocket;
+        }
         private DotNetWebServer(Program parent)
         {
             _parent = parent;
@@ -287,21 +293,24 @@ namespace DNWS
             serverSocket.Bind(localEndPoint);
             serverSocket.Listen(5);
             _parent.Log("Server started at port " + _port + ".");
-            while (true)
+
+            try
             {
-                try
+                while(true)
                 {
                     // Wait for client
                     clientSocket = serverSocket.Accept();
                     // Get one, show some info
-                    _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
+                    // _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
                     HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
-                    hp.Process();
+                    Thread thr = new Thread(new ThreadStart(hp.Process));
+                    thr.Start();
+                    // hp.Process();
                 }
-                catch (Exception ex)
-                {
-                    _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
-                }
+            }
+            catch (Exception ex)
+            {
+                _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
             }
         }
     }
