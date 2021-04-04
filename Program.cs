@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Net.Sockets;
@@ -238,7 +238,7 @@ namespace DNWS
     }
 
     /// <summary>
-    /// Main server class, open the socket and wait for client
+
     /// </summary>
     public class DotNetWebServer
     {
@@ -256,7 +256,6 @@ namespace DNWS
         }
 
         /// <summary>
-        /// Singleton here
         /// </summary>
         /// <param name="parent">parent ref</param>
         /// <returns></returns>
@@ -276,13 +275,13 @@ namespace DNWS
         }
 
         /// <summary>
-        /// Server starting point
+
         /// </summary>
         public void Start()
         {
             _port = Convert.ToInt32(Program.Configuration["Port"]);
             IPEndPoint localEndPoint = new IPEndPoint(IPAddress.Any, _port);
-            // Create listening socket, queue size is 5 now.
+
             serverSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
             serverSocket.Bind(localEndPoint);
             serverSocket.Listen(5);
@@ -291,9 +290,9 @@ namespace DNWS
             {
                 try
                 {
-                    // Wait for client
+
                     clientSocket = serverSocket.Accept();
-                    // Get one, show some info
+
                     _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
                     HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
                     Thread t = new Thread(new ThreadStart(hp.Process));
