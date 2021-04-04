@@ -3,8 +3,8 @@
     "Port": "8080",
     "Plugins" : [
         {
-            "Path" : "stat",
-            "Class" : "DNWS.StatPlugin",
+            "Path" : "clientinfo",
+            "Class" : "DNWS.client_info",
             "Preprocessing" : "true",
             "Postprocessing" : "false" ,
             "Singleton" : "false"
@@ -15,11 +15,19 @@
             "Preprocessing" : "false",
             "Postprocessing" :"false" 
         },
+        
         {
             "Path" : "delay",
             "Class" : "DNWS.DelayPlugin",
             "Preprocessing" : "false",
             "Postprocessing" :"false" 
+        },
+        {
+            "Path" : "pm25",
+            "Class" : "DNWS.StatPlugin",
+            "Preprocessing" : "false",
+            "Postprocessing" : "false" 
+            
         }
     ]
 }
