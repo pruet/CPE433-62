@@ -35,7 +35,6 @@ public int v {get; set;}
         public string status {get; set; }
         public PM25data aqi {get; set;}
         public PM25data data { get; set;}
-
     }
 
 }

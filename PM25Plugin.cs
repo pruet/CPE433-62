@@ -15,14 +15,12 @@ namespace DNWS
     {
         private static readonly HttpClient client = new HttpClient();
         protected static PM25Reading pm25reading = null;
-
         public PM25Plugin()
         {
             if (pm25reading == null) {
                 RequestAqiCn();
             }
         }
-
         public void RequestAqiCn()
         {
             HttpWebRequest http = (HttpWebRequest) WebRequest.Create("http://api.waqi.info/feed/shanghai/?token=demo");
