@@ -51,6 +51,24 @@ namespace DNWS
             }
 
             HTTPResponse response = null;
+            // Default: return JSON for REST API. If explicitly asked for HTML (format=html or Accept:text/html), return HTML.
+            string fmt = request.getRequestByKey("format");
+            string accept = request.getPropertyByKey("accept");
+            bool wantHtml = false;
+            if (!string.IsNullOrEmpty(fmt) && fmt.ToLower().Equals("html")) wantHtml = true;
+            if (!string.IsNullOrEmpty(accept) && accept.ToLower().Contains("text/html")) wantHtml = true;
+
+            if (!wantHtml)
+            {
+                // Return the full API-like object 
+                string json = JsonSerializer.Serialize(pm25reading);
+                response = new HTTPResponse(200);
+                response.type = "application/json";
+                response.body = Encoding.UTF8.GetBytes(json);
+                return response;
+            }
+
+            // HTML representation
             StringBuilder sb = new StringBuilder();
             sb.Append("<html><body>");
             sb.Append("Location : " + pm25reading.data.city.name + "<br />");
