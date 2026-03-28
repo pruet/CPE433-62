@@ -75,7 +75,7 @@ namespace DNWS
       if (parts.Length > 1 && parts[1].Contains('&'))
       {
         //Ref: http://stackoverflow.com/a/4982122
-        _requestListDictionary = parts[1].Split('&').Select(x => x.Split('=')).ToDictionary(x => x[0].ToLower(), x => x[1]);
+        _requestListDictionary = parts[1].Split('&').Select(x => x.Split('=')).Where(x => x.Length == 2).ToDictionary(x => x[0].ToLower(), x => x[1]);
       } else{
         _requestListDictionary = new Dictionary<String, String>();
       }
@@ -87,7 +87,7 @@ namespace DNWS
         if(pair.Length == 0) continue;
         if(pair.Length == 1) { // handle post body
           if(pair[0].Length > 1) { //FIXME, this is a quick hack
-            Dictionary<String, String> _bodys = pair[0].Split('&').Select(x => x.Split('=')).ToDictionary(x => x[0].ToLower(), x => x[1]);
+            Dictionary<String, String> _bodys = pair[0].Split('&').Select(x => x.Split('=')).Where(x => x.Length == 2).ToDictionary(x => x[0].ToLower(), x => x[1]);
             _requestListDictionary = _requestListDictionary.Concat(_bodys).ToDictionary(x=>x.Key, x=>x.Value);
           }
         } else { // Length == 2, GET url request
