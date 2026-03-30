@@ -49,17 +49,19 @@ namespace DNWS
                     RequestAqiCn();
                 }
             }
-
-            HTTPResponse response = null;
-            StringBuilder sb = new StringBuilder();
-            sb.Append("<html><body>");
-            sb.Append("Location : " + pm25reading.data.city.name + "<br />");
-            sb.Append("Date/Time : " + pm25reading.data.time.iso + "<br />");
-            sb.Append("PM25 : " + pm25reading.data.iaqi.pm25.v + "<br />");
-            sb.Append("PM10 : " + pm25reading.data.iaqi.pm10.v + "<br />");
-            sb.Append("</body></html>");
-            response = new HTTPResponse(200);
-            response.body = Encoding.UTF8.GetBytes(sb.ToString());
+            // 670615030 remove this part out
+            // HTTPResponse response = null;
+            // StringBuilder sb = new StringBuilder();
+            // sb.Append("<html><body>");
+            // sb.Append("Location : " + pm25reading.data.city.name + "<br />");
+            // sb.Append("Date/Time : " + pm25reading.data.time.iso + "<br />");
+            // sb.Append("PM25 : " + pm25reading.data.iaqi.pm25.v + "<br />");
+            // sb.Append("PM10 : " + pm25reading.data.iaqi.pm10.v + "<br />");
+            // sb.Append("</body></html>");
+            HTTPResponse response = new HTTPResponse(200); // add HTTPResponse
+            string pm25 = JsonSerializer.Serialize(pm25reading); // add this line to serialize the pm25reading object to JSON string
+            response.body = Encoding.UTF8.GetBytes(pm25); // edit this to >> pm25 instead of sb.ToString()
+            response.type = "application/json"; // add this line to set the content type to application/json
             return response;
         }
 
